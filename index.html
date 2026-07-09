@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <title>我的效果</title>
+    <meta charset="utf-8">
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        img {
+            width: 300px;          
+            height: 300px;         
+            object-fit: cover;     /* 保持比例，裁切溢出部分 */
+            object-position: center; /* 可选：控制裁切的位置，默认居中 */
+        }
+        body{
+            background-color: #111;
+        }
+        /* 这是头部的样式 */
+        header{
+            color: #fff;
+            height: 240px;
+            width: 800px;
+            margin: 0 auto;
+            background-image: 
+                linear-gradient(rgba(75, 219, 185, 0.7), rgba(75, 199, 219, 0.7)),  /* 半透明黑色蒙版 */
+                url("猫舍旁边的花圃.png");    
+            background-size: cover;
+            background-position: center;  
+            background-repeat: no-repeat;
+            background-color: #333;
+            overflow: hidden;
+        }
+        header>div:first-child{
+            float: left;
+            color: #fff;
+            margin: 10px;
+        }
+        header>div:nth-child(2){
+            float: right;
+            color: #fff;
+            margin: 10px;
+        }
+        header>div:nth-child(3){
+            padding: 80px 50px 0 50px;
+            /* margin: 0 auto; */
+            /* 为什么这句margin: 0 auto;没生效 */
+        }
+        header>div:nth-child(3)>hr{
+            margin: 14px 0 14px 0;
+            border:none;
+            border-top: 2px solid #fff;
+        }
+        header>div:nth-child(3)>p{
+            font-size: 8px;
+            letter-spacing: 1px;
+        }
+        span.tag{
+            background-color: #fff;
+            color: rgb(20, 124, 90);
+            padding: 0 5px;
+            font-weight: 700;
+            margin-right: 5px;
+        }
+
+        /* 这是主体的样式 */
+        section{
+            height: 300px;
+            width: 800px;
+            margin: 0 auto;
+            overflow: hidden;
+            color: #fff;
+        }                  
+        .section1 img,.section3 img{
+            float: left;
+            margin-right: 30px;
+        }
+        .section2 img{
+            float: right;
+            display: block;
+            margin-left: 30px;
+            
+        }
+        .section1{
+            background-color: #13523e;
+        }
+        .section2{
+            background-color: #076044;
+        }
+        .section3{
+            background-color: #225647;
+        }
+        .section4{
+            height: 260px;
+            background-color: #114a38;
+        }
+        .section1>article,.section2>article,.section3>article{
+            margin-top: 60px;
+            margin-right: 30px;
+            margin-left: 30px;
+            /* 为什么这句margin-left对.section1>article和.section3>article都没生效 */
+            /* 我发现如果浮动图片是左边的话，对右边的文字就没办法设置margin-left。如果浮动图片在右边的话，对左边的文字就没办法设置margin-right */
+        }
+        section article>h2{
+            font-size: 18px;
+            margin-top: 5px;
+            margin-bottom: 10px;
+            /* 这句又没生效margin-bottom: 10px; */
+        }
+
+        section article>hr{
+            width: 140px;
+            border-top: 1px white solid;
+        }
+        section article>p{
+            font-size: 12px;
+            margin-top: 20px;
+            line-height: 1.8; 
+        }
+        section article>div{
+            display: inline-block;
+            font-size: 10px;
+            letter-spacing: 2px;
+            width: 114px;
+            height: 36px;
+            padding: 8px 15px;
+            margin-top: 20px;
+            border: 1px solid white;
+        }
+        /* 接下来这一坨都相当于是给section4打补丁，其他样式和其他section是一样的 */
+        .section4{
+            padding-left: 70px;
+        }
+        .section4 article>h2{
+            padding-top: 30px;
+        }
+        .section4 article>p{
+            margin-top: 10px;
+        }
+        .section4 article>div{
+            width: 124px;
+        }
+        /* 这是尾部的样式 */
+        footer{
+            color: #999;
+            height: 100px;
+            width: 800px;
+            margin: 0 auto;
+            background-color: #0c2c22;
+            overflow: hidden;
+            padding-top: 30px;
+            padding-left: 50px;
+            font-size: 8px;
+            letter-spacing: 2px;
+        }
+        
+    </style>               
+</head>
+<body>
+    <!-- 这是头部 -->
+    <header>
+        <!-- 这是头部左边顶上的内容 -->
+        <div>
+            <span class="tag">FORTY</span>
+            <span>BY&nbsp;&nbsp;HTMLS&nbsp;&nbsp;UP</span>
+        </div>
+        <!-- 这是头部右边顶上的内容包括扩展的链接 -->
+        <div>
+            <span>MENU</span>&nbsp;&nbsp;
+            <a href="#"><img src="更多.png" style="width: 16px; height: auto;"></a>
+        </div>
+        <div>
+            <h1>Landing</h1>
+            <hr>
+            <p>LOREM IPSUM DOLOR SIT AMET NULLAM CONSEQUATSED
+                <br> VEROEROS. TEMPUS ADIPISCING NULLA.</p>
+        </div>
+    </header> 
+    <!-- 这是主体 -->
+    <section class="section1">
+        <div>
+            <img src="后山不知名的树.png">
+        </div>
+            <article>
+                <h2>Orci maecenas</h2>
+                <hr>
+                <p>Nullam et orci eu lorem consequat tincidunt vivamus et sagittis magna sed nunc rhoncuscondimentum sem. ln efficitur ligula tate urna. Maecenas massa sed magna lacinia magn.pellentesque lorem ipsum dolor. Nullam et orci eu lorem consequat tincidunt. Vivamus etsagittis tempus.</p>
+                <div>LEARN MORE</div>
+            </article>
+    </section>
+
+    <section class="section2">
+        <div>
+            <img src="去金堂的时候窗外的桥.png">
+        </div>
+            <article>
+                <h2>Rhoncus magna</h2>
+                <hr>
+                <p>Nullam et orci eu lorem consequat tincidunt vivamus et sagittis magna sed nunc rhoncuscondimentum sem. In efficitur ligula tate urna. Maecenas massa sed magna lacinia magnapellentesque lorem ipsum dolor. Nullam et orci eu lorem consequat tincidunt. Vivamus etsagittis tempus</p>
+                <div>LEARN MORE</div>
+            </article>
+    </section>
+
+    <section class="section3">
+        <div>
+            <img src="羽毛球馆.png">
+        </div>
+            <article>
+                <h2>Sed nunc ligula</h2>
+                <hr>
+                <p>Nullam et orci eu lorem consequat tincidunt vivamus et sagittis magna sed nunc rhoncuscondimentum sem. In efficitur ligula tate urna. Maecenas massa sed magna lacinia magnapellentesque lorem ipsum dolor. Nullam et orci eu lorem consequat tincidunt. Vivamus etsagittis tempus</p>
+                <div>LEARN MORE</div>
+            </article>
+    </section>
+
+    <section class="section4">
+            <article>
+                <h2>Massa libero</h2>
+                <hr>
+                <p>Nullam et orci eu lorem consequat tincidunt vivamus et sagittis libero. Mauris aliquet magna magna sed nunc rhoncus pharetra. Pellentesque.condimentum sem. In efficitur ligula tate urna. Maecenas laoreet massa vel lacinia pellentesaue lorem ipsum dolor. Nullam et orci eu lorem conseauatincidunt. Vivamus et sagittis libero. Mauris aliquet magna magna sed nunc rhoncus amet pharetra et feugiat tempus</p>
+                <div>GET STARTED</div>
+            </article>
+    </section>
+    <!-- 这是尾巴 -->
+    <footer>
+        <p>&copy;Untitled&nbsp;|&nbsp;Design: <a href="#">HTMLS UP</a></p>
+    </footer>
+</body>
+</html>
